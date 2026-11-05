@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Dr. Pixel — Precisão em cada pixel. Design gráfico, identidade visual e criação digital.">
+
+  <title>Dr. Pixel | Precisão em cada pixel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1685ff;
+      --blue-light: #54adff;
+      --dark: #080d18;
+      --card: #101a2b;
+      --white: #f5f8ff;
+      --gray: #a2aec0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* MENU */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,24,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-light);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* INÍCIO */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 80% 45%, rgba(22,133,255,.17), transparent 50%);
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 90px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--blue-light);
+      border: 1px solid rgba(22,133,255,.4);
+      background: rgba(22,133,255,.08);
+      border-radius: 30px;
+      padding: 9px 16px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 75px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 570px;
+      margin: 25px 0 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 23px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0069df;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid #34445d;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue-light);
+    }
+
+    /* SEÇÕES */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: var(--blue-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .section-title h2 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-top: 12px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    /* SOBRE */
+
+    .about {
+      background: #0b1321;
+    }
+
+    .about-content {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--gray);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: var(--blue-light);
+      font-weight: 700;
+    }
+
+    /* SERVIÇOS */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 28px;
+      border-radius: 15px;
+      transition: .25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+    }
+
+    .service-icon {
+      font-size: 29px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .service-price {
+      margin-top: 20px;
+      color: var(--blue-light);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .service-link:hover {
+      color: var(--blue-light);
+    }
+
+    /* DIFERENCIAIS */
+
+    .features {
+      background: #0b1321;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .feature {
+      padding: 20px;
+    }
+
+    .feature span {
+      font-size: 32px;
+    }
+
+    .feature h3 {
+      margin: 15px 0 9px;
+    }
+
+    .feature p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* CONTATO */
+
+    .contact-box {
+      background: linear-gradient(130deg, #102d50, #101a2b);
+      border: 1px solid rgba(22,133,255,.3);
+      padding: 55px 25px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(28px, 5vw, 40px);
+    }
+
+    .contact-box p {
+      color: #b5c6da;
+      margin: 18px auto 27px;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: #050912;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--blue-light);
+    }
+
+    /* WHATSAPP FLUTUANTE */
+
+    .whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #20c66a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.4);
+      transition: .2s;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.1);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 760px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #0b1321;
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid #26364c;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 560px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 190px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    .reveal {
+      animation: appear .8s ease both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#inicio" class="logo">DR.<span>PIXEL</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content reveal">
+
+          <span class="tag">DESIGN • CRIATIVIDADE • TECNOLOGIA</span>
+
+          <h1>
+            Precisão em<br>
+            cada <span>pixel.</span>
+          </h1>
+
+          <p>
+            Transformamos ideias em designs marcantes.
+            Criamos soluções visuais para pessoas, projetos
+            e marcas que desejam se destacar.
+          </p>
+
+          <div class="buttons">
+            <a class="btn btn-primary"
+               href="#servicos">Conheça os serviços →</a>
+
+            <a class="btn btn-outline"
+               href="https://wa.me/5591981224455"
+               target="_blank">Fale conosco</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <small>QUEM SOMOS</small>
+          <h2>Sobre a Dr. Pixel</h2>
+        </div>
+
+        <div class="about-content">
+          <p>
+            A <span class="highlight">Dr. Pixel</span> nasceu
+            com o propósito de transformar ideias em identidade
+            visual. Trabalhamos com criatividade, atenção aos
+            detalhes e compromisso com cada projeto.
+
+            <br><br>
+
+            Nosso objetivo é oferecer designs que comuniquem,
+            impressionem e transmitam exatamente aquilo que
+            nossos clientes desejam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+
+        <div class="section-title">
+          <small>O QUE FAZEMOS</small>
+          <h2>Nossos serviços</h2>
+          <p>Escolha o serviço ideal para seu projeto.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Criação de logos</h3>
+            <p>Identidade visual para marcas, empresas e projetos.</p>
+            <div class="service-price">Consulte o valor</div>
+            <a class="service-link" href="#" onclick="pedir('Criação de logo');return false;">Solicitar orçamento →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📢</div>
+            <h3>Cartazes e avisos</h3>
+            <p>Artes para divulgação, eventos, comunicados e campanhas.</p>
+            <div class="service-price">Consulte o valor</div>
+            <a class="service-link" href="#" onclick="pedir('Cartazes e avisos');return false;">Solicitar orçamento →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">👕</div>
+            <h3>Design de camisas</h3>
+            <p>Criação de estampas e modelos personalizados.</p>
+            <div class="service-price">Consulte o valor</div>
+            <a class="service-link" href="#" onclick="pedir('Design de camisa');return false;">Solicitar orçamento →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✍️</div>
+            <h3>Slogans e frases</h3>
+            <p>Criação de frases e conceitos para sua marca ou projeto.</p>
+            <div class="service-price">Consulte o valor</div>
+            <a class="service-link" href="#" onclick="pedir('Criação de slogan');return false;">Solicitar orçamento →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">💡</div>
+            <h3>Design de luz</h3>
+            <p>Criação de conceitos visuais e projetos de iluminação.</p>
+            <div class="service-price">Consulte o valor</div>
+            <a class="service-link" href="#" onclick="pedir('Design de luz');return false;">Solicitar orçamento →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>Edição de vídeos</h3>
+            <p>Edição de vídeos para redes sociais e projetos pessoais.</p>
+            <div class="service-price">R$ 50,00</div>
+            <a class="service-link" href="#" onclick="pedir('Edição de vídeo - R$ 50,00');return false;">Solicitar serviço →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📷</div>
+            <h3>Serviço de câmera</h3>
+            <p>Serviços de captação de imagens e trabalhos com câmera.</p>
+            <div class="service-price">R$ 50,00</div>
+            <a class="service-link" href="#" onclick="pedir('Serviço de câmera - R$ 50,00');return false;">Solicitar serviço →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚙️</div>
+            <h3>Projetos diversos</h3>
+            <p>Tem uma ideia diferente? Vamos conversar sobre ela.</p>
+            <div class="service-price">Sob consulta</div>
+            <a class="service-link" href="#" onclick="pedir('Projeto personalizado');return false;">Conversar →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+
+        <div class="section-title">
+          <small>NOSSO DIFERENCIAL</small>
+          <h2>Por que escolher a Dr. Pixel?</h2>
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature">
+            <span>🎯</span>
+            <h3>Precisão</h3>
+            <p>Atenção aos detalhes em cada criação.</p>
+          </div>
+
+          <div class="feature">
+            <span>💎</span>
+            <h3>Criatividade</h3>
+            <p>Ideias transformadas em soluções visuais.</p>
+          </div>
+
+          <div class="feature">
+            <span>🤝</span>
+            <h3>Personalização</h3>
+            <p>Cada projeto desenvolvido de acordo com sua necessidade.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact-box">
+
+          <h2>Vamos criar algo incrível?</h2>
+
+          <p>
+            Tem uma ideia ou precisa de um design?
+            Entre em contato e solicite seu orçamento.
+          </p>
+
+          <div class="buttons" style="justify-content:center">
+
+            <a class="btn btn-primary"
+               href="https://wa.me/5591981224455?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Dr.%20Pixel!"
+               target="_blank">
+              WhatsApp
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://www.instagram.com/dr.pixel_ofc/"
+               target="_blank">
+              Instagram
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">DR.<span>PIXEL</span></div>
+
+      <p>Precisão em cada pixel.</p>
+
+      <p>
+        Instagram: @dr.pixel_ofc<br>
+        WhatsApp: (91) 98122-4455
+      </p>
+
+      <p style="margin-top:20px">
+        © <span id="year"></span> Dr. Pixel. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <a class="whatsapp"
+     href="https://wa.me/5591981224455"
+     target="_blank"
+     aria-label="Conversar pelo WhatsApp">☏</a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    function pedir(servico) {
+      const mensagem = `Olá! Vim pelo site da Dr. Pixel e gostaria de saber mais sobre: ${servico}.`;
+      const url = 'https://wa.me/5591981224455?text=' + encodeURIComponent(mensagem);
+      window.open(url, '_blank');
+    }
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
